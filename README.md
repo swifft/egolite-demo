@@ -209,7 +209,8 @@ Windows 11 x64 · ego (lite) 0.6.4.28：负载 729 文件 / 587.6 MB 逐文件�
 
 * ego-browser Skill：MIT，Copyright (c) Citro Labs Pte. Limited — <https://github.com/citrolabs/ego-lite>
 * ego(lite) 桌面应用二进制：Copyright 2026 Citro Labs Pte. Limited，专有分发物，
-  本仓库**仅以 Release 附件形式**携带，且仓库为私有仓库
+  本仓库**仅以 Release 附件形式**携带（不提交进 git 树），仓库为**公开仓库**，
+  详见 <THIRD_PARTY_NOTICES.md>
 * 本仓库自有脚本与文档：MIT，见 <LICENSE>
 * 详情见 <THIRD_PARTY_NOTICES.md>
 
