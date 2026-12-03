@@ -23,6 +23,10 @@
 .PARAMETER AssetPath
     The archive to upload.
 
+.PARAMETER AssetName
+    Name the asset gets on GitHub. Defaults to the local file name. Useful when
+    the local file carries a temporary extension.
+
 .PARAMETER LogPath
     Where to write the progress log.
 
@@ -42,6 +46,7 @@ param(
     [Parameter(Mandatory)] [string] $Repo,
     [Parameter(Mandatory)] [string] $AssetPath,
     [Parameter(Mandatory)] [string] $LogPath,
+    [string] $AssetName,
     [string] $Tag = 'v0.6.4.28'
 )
 
@@ -78,8 +83,9 @@ try {
 
     # ---- upload ----
     $asset = Get-Item -LiteralPath $AssetPath
+    if (-not $AssetName) { $AssetName = $asset.Name }
     $total = $asset.Length
-    Log ('uploading ' + $asset.Name + ' (' + [math]::Round($total / 1MB, 1) + ' MB)')
+    Log ('uploading ' + $AssetName + ' (' + [math]::Round($total / 1MB, 1) + ' MB)')
 
     $client = New-Object System.Net.Http.HttpClient
     $client.DefaultRequestHeaders.Authorization = New-Object System.Net.Http.Headers.AuthenticationHeaderValue('Bearer', $token)
@@ -90,7 +96,7 @@ try {
     try {
         $content = New-Object System.Net.Http.StreamContent($src)
         $content.Headers.ContentType = [System.Net.Http.Headers.MediaTypeHeaderValue]::Parse('application/zip')
-        $req = New-Object System.Net.Http.HttpRequestMessage([System.Net.Http.HttpMethod]::Post, "$uploadUrl`?name=$($asset.Name)")
+        $req = New-Object System.Net.Http.HttpRequestMessage([System.Net.Http.HttpMethod]::Post, "$uploadUrl`?name=$AssetName")
         $req.Content = $content
         $resp = $client.SendAsync($req, [System.Net.Http.HttpCompletionOption]::ResponseHeadersRead).GetAwaiter().GetResult()
         if (-not $resp.IsSuccessStatusCode) {
@@ -107,7 +113,7 @@ try {
 
     # ---- verify against GitHub's own digest ----
     $rel2 = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/tags/$Tag" -Headers $headers -TimeoutSec 60
-    $a = $rel2.assets | Where-Object { $_.name -eq $asset.Name } | Select-Object -First 1
+    $a = $rel2.assets | Where-Object { $_.name -eq $AssetName } | Select-Object -First 1
     if (-not $a) { throw 'asset not registered after upload' }
     Log ('asset: ' + $a.name + '  ' + [math]::Round($a.size / 1MB, 1) + ' MB  state=' + $a.state)
     Log ('digest: ' + $a.digest)
