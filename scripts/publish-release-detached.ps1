@@ -27,14 +27,14 @@
     Where to write the progress log.
 
 .PARAMETER Tag
-    Release tag. Default: v0.6.2.7
+    Release tag. Default: v0.6.4.28
 
 .EXAMPLE
     $log = 'D:\myCode\ai\minimax\_upload.log'
     Start-Process powershell -WindowStyle Hidden -ArgumentList @(
       '-NoProfile','-ExecutionPolicy','Bypass','-File','.\scripts\publish-release-detached.ps1',
       '-Repo','swifft/egolite-demo',
-      '-AssetPath','D:\myCode\ai\minimax\ego-lite-0.6.2.7-win-x64-offline-package.zip',
+      '-AssetPath','D:\myCode\ai\minimax\ego-lite-0.6.4.28-win-x64-offline-package.zip',
       '-LogPath',$log)
 #>
 [CmdletBinding()]
@@ -42,7 +42,7 @@ param(
     [Parameter(Mandatory)] [string] $Repo,
     [Parameter(Mandatory)] [string] $AssetPath,
     [Parameter(Mandatory)] [string] $LogPath,
-    [string] $Tag = 'v0.6.2.7'
+    [string] $Tag = 'v0.6.4.28'
 )
 
 $ErrorActionPreference = 'Stop'

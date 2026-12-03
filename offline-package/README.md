@@ -6,14 +6,14 @@
 offline-package/
 ├── install-offline.ps1      # 一键离线安装（PowerShell 5.1+）
 ├── uninstall-offline.ps1    # 卸载
-├── checksums.txt            # payload/app 下 837 个文件的 SHA-256
+├── checksums.txt            # payload/app 下 729 个文件的 SHA-256
 ├── README.md                # 本文件
 └── payload/
-    └── app/                 # 浏览器负载（621.6 MB，来自 Release 附件）
-        ├── 0.6.2.7/         # 版本目录
+    └── app/                 # 浏览器负载（587.6 MB，来自 Release 附件）
+        ├── 0.6.4.28/         # 版本目录
         │   ├── chrome.exe / chrome.dll / *.pak / Locales/ ...
-        │   ├── ego-browser.exe        # Agent 用的 CLI（内置 Node v24.22.1）
-        │   ├── ego-skills/ego-browser/  # 与本版本匹配的 Agent Skill
+        │   ├── ego-browser.exe        # Agent 用的 CLI（内置 Node v26.13.0）
+        │   ├── ego-skills/ego-browser/  # 与本版本匹配的 Agent Skill（2.2.1）
         │   ├── local-ego-daemon/       # 本地守护进程（Agent 桥接）
         │   └── Installer/setup.exe     # 官方卸载器
         ├── ego.exe                    # 启动器
@@ -33,7 +33,7 @@ powershell -ExecutionPolicy Bypass -File .\install-offline.ps1
 | 参数 | 说明 |
 | --- | --- |
 | `-InstallDir <path>` | 指定安装目录 |
-| `-Version <ver>` | 负载中的版本目录，默认 `0.6.2.7` |
+| `-Version <ver>` | 负载中的版本目录，默认 `0.6.4.28` |
 | `-SkipRegistry` | 不写卸载项与 App Paths 注册表 |
 | `-SkipPath` | 不建 junction、不改 PATH |
 | `-SkipSkills` | 不向 Agent 目录分发 Skill |
@@ -43,7 +43,8 @@ powershell -ExecutionPolicy Bypass -File .\install-offline.ps1
 ## 安装后目录约定
 
 ```
-%USERPROFILE%\.local\share\ego\active_version_dir   (junction) → <安装目录>\0.6.2.7
+<安装目录>\Current                                    (junction) → <安装目录>\0.6.4.28
+%USERPROFILE%\.local\share\ego\active_version_dir   (junction) → <安装目录>\0.6.4.28
 %USERPROFILE%\.local\share\ego\ego-skills           (junction) → active_version_dir\ego-skills\ego-browser
 用户数据（配置、Profile、Space）                      → %LOCALAPPDATA%\Citro Labs\ego lite\User Data
 ```

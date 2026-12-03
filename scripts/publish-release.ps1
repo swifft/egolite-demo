@@ -32,17 +32,17 @@
     .\scripts\publish-release.ps1 -Repo owner/repo
 
 .EXAMPLE
-    .\scripts\publish-release.ps1 -Repo owner/repo -Tag v0.6.2.7 -AssetPath D:\pkg.zip
+    .\scripts\publish-release.ps1 -Repo owner/repo -Tag v0.6.4.28 -AssetPath D:\pkg.zip
 
 .NOTES
-    On a slow link the ~303 MB upload can outlast a session or agent command
+    On a slow link the ~280 MB upload can outlast a session or agent command
     time limit. Use scripts\publish-release-detached.ps1 for that case: it
     runs the transfer in a detached process with a progress log.
 #>
 [CmdletBinding()]
 param(
     [string] $Repo,
-    [string] $Tag = 'v0.6.2.7',
+    [string] $Tag = 'v0.6.4.28',
     [string] $AssetPath,
     [string] $Title,
     [string] $Notes,
@@ -97,7 +97,7 @@ if (-not $Notes) {
     $Notes = @"
 ego(lite) $($Tag.TrimStart('v')) Windows x64 离线部署包。
 
-- 官方安装器是联网 mini installer，本附件携带解包后的完整负载（621.6 MB / 837 文件），安装全程不联网。
+- 官方安装器是联网 mini installer，本附件携带解包后的完整负载（587.6 MB / 729 文件），安装全程不联网。
 - 解压后把 ``offline-package/payload/`` 放到仓库同级的 ``offline-package/`` 下，再运行 ``install-offline.ps1``。
 - ``checksums.txt`` 提供逐文件 SHA-256 校验。
 - 浏览器二进制是 Citro Labs 的专有分发物，仅限已授权的内部离线环境使用，请勿公开分享。

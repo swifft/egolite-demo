@@ -16,7 +16,7 @@
     owner/repo. Defaults to the "origin" remote of the current repository.
 
 .PARAMETER Tag
-    Release tag. Default: v0.6.2.7.
+    Release tag. Default: v0.6.4.28.
 
 .PARAMETER AssetPath
     Use an already downloaded asset instead of fetching it from GitHub.
@@ -33,7 +33,7 @@
 [CmdletBinding()]
 param(
     [string] $Repo,
-    [string] $Tag = 'v0.6.2.7',
+    [string] $Tag = 'v0.6.4.28',
     [string] $AssetPath,
     [string] $Destination,
     [switch] $Verify
@@ -121,7 +121,7 @@ if ($temp -and (Test-Path -LiteralPath $temp)) {
 }
 
 # ---- sanity check ------------------------------------------------------
-$browser = Join-Path $payloadDir 'app\0.6.2.7\ego-browser.exe'
+$browser = Join-Path $payloadDir 'app\0.6.4.28\ego-browser.exe'
 if (Test-Path -LiteralPath $browser) {
     Write-Ok 'payload looks complete (ego-browser.exe found)'
 } else {

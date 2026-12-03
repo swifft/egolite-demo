@@ -28,7 +28,7 @@
     when elevated, otherwise "%LOCALAPPDATA%\Programs\Citro Labs\ego lite\Application".
 
 .PARAMETER Version
-    Version folder inside the payload. Default: 0.6.2.7
+    Version folder inside the payload. Default: 0.6.4.28
 
 .PARAMETER SkipRegistry
     Do not write the uninstall entry / App Paths registry keys.
@@ -51,7 +51,7 @@
 [CmdletBinding()]
 param(
     [string]   $InstallDir,
-    [string]   $Version = '0.6.2.7',
+    [string]   $Version = '0.6.4.28',
     [switch]   $SkipRegistry,
     [switch]   $SkipPath,
     [switch]   $SkipSkills,
@@ -146,6 +146,24 @@ Start-Sleep -Milliseconds 400
 Write-Step 'Copying application payload'
 $copied = Copy-Tree $payload $InstallDir
 Write-Ok ("{0} files -> {1}" -f $copied, $InstallDir)
+
+# --------------------------- 2a. drop stale version folders of older builds
+# The official updater removes the previous version folder; do the same so an
+# upgrade does not leave hundreds of megabytes behind.
+$stale = @(Get-ChildItem -LiteralPath $InstallDir -Directory -ErrorAction SilentlyContinue |
+           Where-Object { $_.Name -match '^\d+\.\d+\.\d+(\.\d+)?$' -and $_.Name -ne $Version })
+foreach ($s in $stale) {
+    Write-Note ('removing stale version folder: ' + $s.Name)
+    try { [IO.Directory]::Delete($s.FullName, $true) } catch { Write-Note ('could not remove: ' + $_.Exception.Message) }
+}
+
+# ------------------------------- 2b. the "Current" junction inside the app
+# The official installer keeps a "Current" junction next to the version folder.
+Write-Step 'Creating the Current junction'
+$currentLink = Join-Path $InstallDir 'Current'
+Remove-Link $currentLink | Out-Null
+New-Item -ItemType Junction -Path $currentLink -Target $versionDir | Out-Null
+Write-Ok ("junction: {0} -> {1}" -f $currentLink, $versionDir)
 
 # -------------------------------------------- 3. junctions and PATH entry
 if (-not $SkipPath) {

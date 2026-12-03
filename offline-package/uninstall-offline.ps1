@@ -18,7 +18,7 @@
     Install directory to remove. Defaults to the same rule as the installer.
 
 .PARAMETER Version
-    Version folder. Default: 0.6.2.7
+    Version folder. Default: 0.6.4.28
 
 .PARAMETER RemoveUserData
     Also delete %LOCALAPPDATA%\ego lite (profiles, imported browser data).
@@ -29,7 +29,7 @@
 [CmdletBinding()]
 param(
     [string] $InstallDir,
-    [string] $Version = '0.6.2.7',
+    [string] $Version = '0.6.4.28',
     [switch] $RemoveUserData,
     [switch] $KeepFiles
 )
@@ -132,13 +132,16 @@ if ($KeepFiles) {
     Write-Note 'program files kept (-KeepFiles)'
 } elseif (Test-Path -LiteralPath $InstallDir) {
     Write-Step 'Removing program files'
+    # Drop the "Current" junction first so the recursive delete cannot follow it.
+    $currentLink = Join-Path $InstallDir 'Current'
+    if (Remove-Link $currentLink) { Write-Ok "removed junction: $currentLink" }
     [IO.Directory]::Delete($InstallDir, $true)
     Write-Ok "removed: $InstallDir"
 } else {
     Write-Note "not present: $InstallDir"
 }
 
-$userData = Join-Path $env:LOCALAPPDATA 'ego lite'
+$userData = Join-Path $env:LOCALAPPDATA 'Citro Labs\ego lite'
 if ($RemoveUserData) {
     if (Test-Path -LiteralPath $userData) {
         Write-Step 'Removing user data'

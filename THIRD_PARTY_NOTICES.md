@@ -9,7 +9,7 @@
 * 版权：Copyright (c) Citro Labs Pte. Limited
 * 许可：MIT
 * 本仓库收录的副本取自 ego(lite) 应用自带的版本匹配副本
-  （`Application/<version>/ego-skills/ego-browser`，与 `0.6.2.7` 严格对应），
+  （`Application/<version>/ego-skills/ego-browser`，当前与 `0.6.4.28` 严格对应，Skill 版本 2.2.1），
   比仓库 `main` 分支更新，因此以应用自带副本为准。
 * 原始 MIT 许可文本见 <https://github.com/citrolabs/ego-lite/blob/main/LICENSE>
 
